@@ -11,7 +11,7 @@ public class PlayerSetup : MonoBehaviourPunCallbacks
     void Start()
     {
         if(photonView.IsMine)
-        {
+        { 
             foreach(GameObject gameObject in FPS_Hands_ChildGameObjects)
             {
                 gameObject.SetActive(true);
