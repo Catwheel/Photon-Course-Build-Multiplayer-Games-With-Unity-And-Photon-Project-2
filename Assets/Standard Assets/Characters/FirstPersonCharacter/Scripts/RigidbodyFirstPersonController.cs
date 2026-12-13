@@ -131,7 +131,7 @@ namespace UnityStandardAssets.Characters.FirstPerson
         private void Update()
         {
             UnityEngine.Debug.Log("Update");
-            RotateView();
+            //RotateView();
 
             if (CrossPlatformInputManager.GetButtonDown("Jump") && !m_Jump)
             {
@@ -219,8 +219,8 @@ namespace UnityStandardAssets.Characters.FirstPerson
             
             Vector2 input = new Vector2
                 {
-                    x = Input.GetAxis("Horizontal"),
-                    y = Input.GetAxis("Vertical")
+                    x = joystickInputAxis.x,
+                    y = joystickInputAxis.y
                 };
 			movementSettings.UpdateDesiredTargetSpeed(input);
             return input;
