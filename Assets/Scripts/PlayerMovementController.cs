@@ -6,6 +6,7 @@ using UnityStandardAssets.Characters.FirstPerson;
 public class PlayerMovementController : MonoBehaviour
 {
     public Joystick joystick;
+    public FixedTouchField fixedTouchField;
 
     private RigidbodyFirstPersonController rigidBodyController;
     // Start is called before the first frame update
@@ -23,5 +24,7 @@ public class PlayerMovementController : MonoBehaviour
     private void FixedUpdate() {
         rigidBodyController.joystickInputAxis.x = joystick.Horizontal;
         rigidBodyController.joystickInputAxis.y = joystick.Vertical;
+        rigidBodyController.mouseLook.lookInputAxis = fixedTouchField.TouchDist;
+        UnityEngine.Debug.Log("updating mouse look: " + rigidBodyController.mouseLook.lookInputAxis);
     }
 }

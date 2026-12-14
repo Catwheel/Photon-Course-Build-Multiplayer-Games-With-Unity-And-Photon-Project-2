@@ -130,8 +130,7 @@ namespace UnityStandardAssets.Characters.FirstPerson
 
         private void Update()
         {
-            UnityEngine.Debug.Log("Update");
-            //RotateView();
+            RotateView();
 
             if (CrossPlatformInputManager.GetButtonDown("Jump") && !m_Jump)
             {
@@ -235,8 +234,8 @@ namespace UnityStandardAssets.Characters.FirstPerson
             // get the rotation before it's changed
             float oldYRotation = transform.eulerAngles.y;
 
-            //mouseLook.LookRotation (transform, cam.transform);
-            transform.localEulerAngles = new UnityEngine.Vector3(transform.localEulerAngles.x - Input.GetAxis("Mouse Y") * CameraLookScale, transform.localEulerAngles.y + Input.GetAxis("Mouse X") * CameraLookScale,0f);
+            mouseLook.LookRotation (transform, cam.transform);
+            //transform.localEulerAngles = new UnityEngine.Vector3(transform.localEulerAngles.x - Input.GetAxis("Mouse Y") * CameraLookScale, transform.localEulerAngles.y + Input.GetAxis("Mouse X") * CameraLookScale,0f);
 
             if (m_IsGrounded || advancedSettings.airControl)
             {
