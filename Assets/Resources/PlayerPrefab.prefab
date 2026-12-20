@@ -373,6 +373,8 @@ GameObject:
   - component: {fileID: 8331619118743675479}
   - component: {fileID: 4781650693481968749}
   - component: {fileID: 1922070228424618363}
+  - component: {fileID: 4287649475305618472}
+  - component: {fileID: 3543935507841326029}
   m_Layer: 0
   m_Name: PlayerPrefab
   m_TagString: Untagged
@@ -468,8 +470,9 @@ MonoBehaviour:
   prefixField: -1
   Synchronization: 3
   OwnershipTransfer: 0
-  observableSearch: 2
-  ObservedComponents: []
+  observableSearch: 0
+  ObservedComponents:
+  - {fileID: 3543935507841326029}
   sceneViewId: 0
   InstantiationId: 0
   isRuntimeInstantiated: 0
@@ -491,6 +494,8 @@ MonoBehaviour:
   Soldier_ChildGameObjects:
   - {fileID: 1023015584346702645}
   - {fileID: 3289215649602349973}
+  playerUIPrefab: {fileID: 389728527025157209, guid: bc466da8fa9d73b4b885c891b25b69f0, type: 3}
+  FPSCamera: {fileID: 7303225446920265458}
 --- !u!114 &1922070228424618363
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -553,7 +558,7 @@ MonoBehaviour:
     MaximumX: 90
     smooth: 0
     smoothTime: 5
-    lockCursor: 1
+    lockCursor: 0
     lookInputAxis: {x: 0, y: 0}
   advancedSettings:
     groundCheckDistance: 0.01
@@ -562,6 +567,36 @@ MonoBehaviour:
     airControl: 1
     shellOffset: 0
   joystickInputAxis: {x: 0, y: 0}
+--- !u!114 &4287649475305618472
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 812399273095709153}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 955bcd6c51e518f488ec1b6cc58c1802, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  joystick: {fileID: 0}
+  fixedTouchField: {fileID: 0}
+--- !u!114 &3543935507841326029
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 812399273095709153}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 627855c7f81362d41938ffe0b1475957, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_SynchronizePosition: 1
+  m_SynchronizeRotation: 1
+  m_SynchronizeScale: 0
+  m_UseLocal: 1
 --- !u!1 &836965265628914453
 GameObject:
   m_ObjectHideFlags: 0
