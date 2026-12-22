@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Diagnostics;
 using UnityEngine;
 using UnityStandardAssets.Characters.FirstPerson;
 
@@ -9,10 +10,12 @@ public class PlayerMovementController : MonoBehaviour
     public FixedTouchField fixedTouchField;
 
     private RigidbodyFirstPersonController rigidBodyController;
+    private Animator animator;
     // Start is called before the first frame update
     void Start()
     {
         rigidBodyController = GetComponent<RigidbodyFirstPersonController>();    
+        animator = GetComponent<Animator>();
     }
 
     // Update is called once per frame
@@ -25,6 +28,21 @@ public class PlayerMovementController : MonoBehaviour
         rigidBodyController.joystickInputAxis.x = joystick.Horizontal;
         rigidBodyController.joystickInputAxis.y = joystick.Vertical;
         rigidBodyController.mouseLook.lookInputAxis = fixedTouchField.TouchDist;
-        UnityEngine.Debug.Log("updating mouse look: " + rigidBodyController.mouseLook.lookInputAxis);
+        
+        UnityEngine.Debug.Log("Horizontal: " + joystick.Horizontal);
+        UnityEngine.Debug.Log("Vertical: " + joystick.Vertical);
+
+        animator.SetFloat("Horizontal", joystick.Horizontal);
+        animator.SetFloat("Vertical", joystick.Vertical);
+
+        if(Mathf.Abs(joystick.Horizontal) > 0.9f || Mathf.Abs(joystick.Vertical) > 0.9f)
+        {
+            rigidBodyController.movementSettings.ForwardSpeed = 16;
+            animator.SetBool("IsRunning", true);
+        } else
+        {
+            rigidBodyController.movementSettings.ForwardSpeed = 81;
+            animator.SetBool("IsRunning", false);
+        }
     }
 }
