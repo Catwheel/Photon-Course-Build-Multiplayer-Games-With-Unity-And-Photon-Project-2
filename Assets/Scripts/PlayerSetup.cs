@@ -13,9 +13,11 @@ public class PlayerSetup : MonoBehaviourPunCallbacks
     private PlayerMovementController playerMovemnetController;
 
     public Camera FPSCamera;
+    private Animator animator;
     // Start is called before the first frame update
     void Start()
     {
+        animator = GetComponent<Animator>();
         playerMovemnetController = GetComponent<PlayerMovementController>();
         if(photonView.IsMine)
         { 
@@ -34,6 +36,7 @@ public class PlayerSetup : MonoBehaviourPunCallbacks
             playerMovemnetController.fixedTouchField = playerUIGameObject.transform.Find("RotationTouchField").GetComponent<FixedTouchField>();
 
             FPSCamera.enabled = true;
+            animator.SetBool("IsSoldier", false);
         }
         else
         {
@@ -50,6 +53,7 @@ public class PlayerSetup : MonoBehaviourPunCallbacks
             GetComponent<RigidbodyFirstPersonController>().enabled = false;
 
             FPSCamera.enabled = false;
+            animator.SetBool("IsSoldier", true);
         }
     }
 
